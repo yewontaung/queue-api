@@ -16,6 +16,11 @@ public class Counter extends AuditableEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
+
+    @Column(nullable = false, columnDefinition = "varchar(255) default 'Shop'")
+    private String shopName = "Shop";
+
+    @Column(name = "\"LIMIT\"")
     private int limit;
     private boolean open;
 
