@@ -42,4 +42,16 @@ public class BaseRepositoryImpl<T, ID> extends SimpleJpaRepository<T, ID> implem
                 em.createQuery(queryFunc.apply(em.getCriteriaBuilder())).getSingleResult()
         );
     }
+
+    @Override
+    public long count(Function<CriteriaBuilder, CriteriaQuery<Long>> countFunc) {
+        return em.createQuery(countFunc.apply(em.getCriteriaBuilder())).getSingleResult();
+    }
+
+    @Override
+    public <R> List<R> search(Function<CriteriaBuilder, CriteriaQuery<R>> queryFunc, int limit) {
+        return em.createQuery(queryFunc.apply(em.getCriteriaBuilder()))
+                .setMaxResults(limit)
+                .setFirstResult(0).getResultList();
+    }
 }
